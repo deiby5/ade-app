@@ -44,3 +44,8 @@ The app listens on `http://127.0.0.1:3000` by default.
 
 - `/` renders the main HTML page.
 - `/health` returns a JSON health check.
+
+## Production
+
+- [Deployment guide](docs/deployment.md)
+- [GCP production runbook](docs/gcp-production-runbook.md)

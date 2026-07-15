@@ -15,7 +15,11 @@ Last verified: 2026-07-15
 - SQLite database: `/opt/fitness-app/data/fitness.db`
 - Node binary: `/usr/local/bin/node`
 - Node version: `v24.18.0`
+- npm binary: `/usr/local/bin/npm`
+- npm version: `11.16.0`
 - App port: `3000`, bound to `127.0.0.1` only
+- Git remote: `https://github.com/deiby5/ade-app.git`
+- Git branch: `main`
 
 Connect with:
 
@@ -188,15 +192,29 @@ sudo ufw status verbose
 
 ## Deployment Notes
 
-Because production files are owned by `fitnessapp`, deploy changes with `sudo`
-and preserve ownership:
+Use [Deployment Guide](deployment.md) for the full repeatable deploy flow.
+
+Short version after pushing `main` to GitHub:
 
 ```bash
+cd /opt/fitness-app/app
+sudo -u fitnessapp git pull --ff-only
+sudo -u fitnessapp env \
+  HOME=/opt/fitness-app \
+  PATH=/usr/local/bin:/usr/bin:/bin \
+  npm_config_cache=/opt/fitness-app/.npm-cache \
+  /usr/local/bin/npm ci --omit=dev --ignore-scripts
 sudo chown -R fitnessapp:fitnessapp /opt/fitness-app/app /opt/fitness-app/data
 sudo systemctl restart fitness-app
+sudo systemctl is-active fitness-app
 curl --fail http://127.0.0.1:3000/health
-curl --fail http://127.0.0.1/health
 ```
+
+Production app files should remain owned by `fitnessapp`, and deployment
+commands that touch the app checkout should run as `fitnessapp` where possible.
+Check Caddy separately with `curl -i --max-time 5 http://127.0.0.1/health`;
+depending on the active Caddy config, it may return either the app response or
+an HTTP redirect.
 
 Before changing infrastructure, avoid actions that could break access or expose
 private services:
