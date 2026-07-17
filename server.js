@@ -41,6 +41,10 @@ app.get('/', (req, res) => {
   res.type('html').send(renderPage());
 });
 
+app.get('/workout', (req, res) => {
+  res.type('html').send(renderWorkoutPage());
+});
+
 app.use((req, res) => {
   res.status(404).type('html').send(
     renderPage({
@@ -86,6 +90,7 @@ function renderPage({
         <p class="eyebrow">Node.js 24 LTS · Express · Helmet</p>
         <h1 id="page-title">${escapeHtml(heading)}</h1>
         <p class="lede">${escapeHtml(intro)}</p>
+        <p class="page-nav"><a href="/workout">Log workout</a></p>
         <dl class="status-grid" aria-label="Application details">
           <div>
             <dt>Status</dt>
@@ -100,6 +105,52 @@ function renderPage({
             <dd><span id="client-status">Loading</span></dd>
           </div>
         </dl>
+      </section>
+    </main>
+  </body>
+</html>`;
+}
+
+function renderWorkoutPage() {
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Daily Workout</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/workout.js" defer></script>
+  </head>
+  <body>
+    <main class="workout-shell">
+      <header class="workout-header">
+        <p class="eyebrow"><a class="back-link" href="/">ADE App</a></p>
+        <h1 id="workout-title">Daily Workout</h1>
+        <p class="lede">Log strength training for the day. Saved on this device only.</p>
+      </header>
+
+      <form id="workout-form" class="workout-form" novalidate>
+        <div class="field-group">
+          <label for="workout-date">Date</label>
+          <input id="workout-date" name="date" type="date" required>
+        </div>
+
+        <div id="exercises-container" class="exercises-container" aria-live="polite"></div>
+
+        <p id="empty-state" class="empty-state">No exercises yet. Add your first exercise below.</p>
+
+        <button type="button" id="add-exercise" class="btn btn-secondary">Add exercise</button>
+
+        <div class="save-bar">
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary">Save workout</button>
+        </div>
+      </form>
+
+      <section id="workout-summary" class="workout-summary" aria-labelledby="summary-title" hidden>
+        <h2 id="summary-title">Saved workout</h2>
+        <div id="summary-content"></div>
       </section>
     </main>
   </body>

@@ -43,6 +43,7 @@ The app listens on `http://127.0.0.1:3000` by default.
 ## Routes
 
 - `/` renders the main HTML page.
+- `/workout` renders a mobile-friendly daily strength workout log. Workouts are saved in browser localStorage on the current device only.
 - `/health` returns a JSON health check.
 
 ## Production

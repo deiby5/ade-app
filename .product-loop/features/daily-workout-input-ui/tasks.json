@@ -1,0 +1,124 @@
+{
+  "feature_id": "daily-workout-input-ui",
+  "schema_version": 1,
+  "source_plan_path": "/Users/deibysanchez/.cursor/plans/daily_workout_input_ui_f47f056d.plan.md",
+  "source_plan_status": "HASH_LOCKED_INPUT",
+  "structured_plan_status": "HUMAN_APPROVED",
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "AC-1",
+        "AC-5"
+      ],
+      "affected_paths": [
+        "server.js"
+      ],
+      "depends_on": [],
+      "id": "T-1",
+      "rollback_boundary": "Revert server.js changes",
+      "side_effects": [],
+      "title": "Add GET /workout route and renderWorkoutPage() HTML template",
+      "validation": [
+        {
+          "criteria": [
+            "AC-5"
+          ],
+          "independence": "pre-existing",
+          "oracle": "Node parser accepts server.js without syntax errors",
+          "origin": "Repository test command in project.json",
+          "run": "node --check server.js"
+        },
+        {
+          "criteria": [
+            "AC-1"
+          ],
+          "independence": "contract-derived",
+          "oracle": "HTTP 200 response code",
+          "origin": "AC-1 route availability",
+          "run": "Start app and curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/workout; expect 200"
+        }
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-2",
+        "AC-3"
+      ],
+      "affected_paths": [
+        "public/workout.js"
+      ],
+      "depends_on": [
+        "T-1"
+      ],
+      "id": "T-2",
+      "rollback_boundary": "Delete public/workout.js",
+      "side_effects": [],
+      "title": "Create public/workout.js with dynamic exercise/set rows, validation, and localStorage",
+      "validation": [
+        {
+          "criteria": [
+            "AC-2",
+            "AC-3"
+          ],
+          "independence": "human",
+          "oracle": "Human rubric in test-plan.md",
+          "origin": "Feature spec scenarios 2 and 4",
+          "run": "Manual browser test: save workout, refresh, verify reload; attempt save with blank name and verify inline error"
+        }
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-4"
+      ],
+      "affected_paths": [
+        "public/styles.css"
+      ],
+      "depends_on": [
+        "T-1"
+      ],
+      "id": "T-3",
+      "rollback_boundary": "Revert styles.css workout-specific classes",
+      "side_effects": [],
+      "title": "Add mobile-first workout form styles to public/styles.css",
+      "validation": [
+        {
+          "criteria": [
+            "AC-4"
+          ],
+          "independence": "human",
+          "oracle": "Human rubric: single column, 44px targets, readable dark mode",
+          "origin": "Feature spec scenarios 1 and 5",
+          "run": "Manual browser test at 375px viewport and dark mode toggle"
+        }
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-5"
+      ],
+      "affected_paths": [
+        "server.js",
+        "README.md"
+      ],
+      "depends_on": [
+        "T-1"
+      ],
+      "id": "T-4",
+      "rollback_boundary": "Revert README and landing page link",
+      "side_effects": [],
+      "title": "Link /workout from landing page and document in README.md",
+      "validation": [
+        {
+          "criteria": [
+            "AC-5"
+          ],
+          "independence": "human",
+          "oracle": "Visible link and README text",
+          "origin": "AC-5",
+          "run": "Inspect landing page HTML for workout link; read README for /workout and localStorage note"
+        }
+      ]
+    }
+  ]
+}
