@@ -1,0 +1,19 @@
+{
+  "_boatstack_version": "v0.4.0",
+  "_generated_by": "boatstack-exporter",
+  "events": {
+    "PreToolUse": {
+      "hooks": [
+        {
+          "command": "bash \"$(git rev-parse --show-toplevel)/.product-loop/hooks/guard.sh\" claude",
+          "statusMessage": "Checking irreversible-operation policy",
+          "timeout": 10,
+          "type": "command"
+        }
+      ],
+      "matcher": "Bash|Shell|mcp__.*"
+    }
+  },
+  "host": "claude",
+  "schema_version": 1
+}

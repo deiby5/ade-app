@@ -1,0 +1,36 @@
+{
+  "_boatstack_version": "v0.4.0",
+  "_generated_by": "boatstack-exporter",
+  "adapters": [
+    "claude",
+    "codex",
+    "cursor",
+    "github"
+  ],
+  "integrations": {
+    "gstack": {
+      "requested": false,
+      "version": "a3259400a366593e0c909dd9ac3e59752efd2488"
+    },
+    "spec-kit": {
+      "requested": false,
+      "version": "v0.12.16"
+    }
+  },
+  "project": {
+    "commands": {
+      "test": "node --check server.js"
+    },
+    "context": [
+      "README.md"
+    ],
+    "default_branch": "main",
+    "name": "ade-app"
+  },
+  "schema_version": 1,
+  "workflow": {
+    "allow_pass_with_gaps": true,
+    "human_plan_approval": true,
+    "independent_review_for_high_risk": true
+  }
+}
