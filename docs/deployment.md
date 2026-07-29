@@ -46,7 +46,19 @@ sudo -u fitnessapp env \
   HOME=/opt/fitness-app \
   PATH=/usr/local/bin:/usr/bin:/bin \
   npm_config_cache=/opt/fitness-app/.npm-cache \
-  /usr/local/bin/npm ci --omit=dev --ignore-scripts
+  /usr/local/bin/npm ci --ignore-scripts
+
+sudo -u fitnessapp env \
+  HOME=/opt/fitness-app \
+  PATH=/usr/local/bin:/usr/bin:/bin \
+  npm_config_cache=/opt/fitness-app/.npm-cache \
+  /usr/local/bin/npm run build
+
+sudo -u fitnessapp env \
+  HOME=/opt/fitness-app \
+  PATH=/usr/local/bin:/usr/bin:/bin \
+  npm_config_cache=/opt/fitness-app/.npm-cache \
+  /usr/local/bin/npm prune --omit=dev --ignore-scripts
 
 sudo chown -R fitnessapp:fitnessapp /opt/fitness-app/app
 sudo systemctl restart fitness-app
@@ -74,7 +86,9 @@ gcloud compute ssh lifeofdeiby@lpc-app-server \
 cd /opt/fitness-app/app
 sudo -u fitnessapp git status --short --branch
 sudo -u fitnessapp git pull --ff-only
-sudo -u fitnessapp env HOME=/opt/fitness-app PATH=/usr/local/bin:/usr/bin:/bin npm_config_cache=/opt/fitness-app/.npm-cache /usr/local/bin/npm ci --omit=dev --ignore-scripts
+sudo -u fitnessapp env HOME=/opt/fitness-app PATH=/usr/local/bin:/usr/bin:/bin npm_config_cache=/opt/fitness-app/.npm-cache /usr/local/bin/npm ci --ignore-scripts
+sudo -u fitnessapp env HOME=/opt/fitness-app PATH=/usr/local/bin:/usr/bin:/bin npm_config_cache=/opt/fitness-app/.npm-cache /usr/local/bin/npm run build
+sudo -u fitnessapp env HOME=/opt/fitness-app PATH=/usr/local/bin:/usr/bin:/bin npm_config_cache=/opt/fitness-app/.npm-cache /usr/local/bin/npm prune --omit=dev --ignore-scripts
 sudo chown -R fitnessapp:fitnessapp /opt/fitness-app/app
 sudo systemctl restart fitness-app
 sudo systemctl is-active fitness-app
